@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Простые числа — подписка</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="wrap">
+    <h1>Подписка на рассылку «Простые числа»</h1>
+    <p class="hint">Поля, отмеченные звёздочкой *, обязательны.</p>
+
+    <form id="form-simple" action="/subscribe" method="post" novalidate>
+      <label class="req" for="s-email">E-mail *</label>
+      <input id="s-email" name="email" type="email" required
+             placeholder="reader@example.ru"
+             title="Формат: reader@example.ru">
+      <span class="error" id="err-s-email"></span>
+
+      <label class="req" for="s-name">Имя *</label>
+      <input id="s-name" name="name" type="text" required
+             minlength="2" maxlength="40"
+             placeholder="Иван">
+      <span class="error" id="err-s-name"></span>
+
+      <label for="s-rubric">Рубрика</label>
+      <select id="s-rubric" name="rubric">
+        <option value="">— выберите —</option>
+        <option value="math">Математика</option>
+        <option value="cs">Информатика</option>
+        <option value="olymp">Олимпиады</option>
+      </select>
+
+      <label class="check">
+        <input type="checkbox" id="s-agree" name="agree" required>
+        Согласен на обработку персональных данных *
+      </label>
+      <span class="error" id="err-s-agree"></span>
+
+      <button type="submit">Подписаться</button>
+      <p class="success" id="ok-simple" hidden>Подписка оформлена!</p>
+    </form>
+  </main>
+  <script src="js/validation.js"></script>
+</body>
+</html>

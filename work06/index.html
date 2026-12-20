@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Киноафиша — учебный проект</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+<main class="wrap">
+  <h1>Киноафиша «Учебный кинотеатр»</h1>
+
+  <!-- ===== СЦЕНАРИЙ А: фильтрация ===== -->
+  <section class="card">
+    <h2>А. Подбор фильма</h2>
+    <p class="hint">Выберите жанр и максимальную длительность — список обновится.</p>
+
+    <div class="row">
+      <label for="genre">Жанр</label>
+      <select id="genre">
+        <option value="">Все жанры</option>
+        <option>Комедия</option>
+        <option>Драма</option>
+        <option>Документальный</option>
+        <option>Приключения</option>
+        <option>Фантастика</option>
+      </select>
+
+      <label for="maxDuration">Максимум, мин</label>
+      <input id="maxDuration" type="number" min="30" max="240" step="1" value="240">
+    </div>
+
+    <p id="filterStatus" class="status" role="status"></p>
+    <ul id="movieList" class="movie-list"></ul>
+  </section>
+
+  <!-- ===== СЦЕНАРИЙ В: таймер до сеанса ===== -->
+  <section class="card">
+    <h2>В. Таймер до сеанса</h2>
+    <p class="hint">Местное время устройства. Смена сеанса заменяет предыдущий таймер.</p>
+
+    <div class="row">
+      <label for="sessionSelect">Сеанс</label>
+      <select id="sessionSelect">
+        <option value="">— выберите фильм —</option>
+      </select>
+
+      <label for="sessionTime">Дата и время сеанса</label>
+      <input id="sessionTime" type="datetime-local">
+
+      <button id="startTimer" type="button">Запустить таймер</button>
+      <button id="stopTimer" type="button">Остановить</button>
+    </div>
+
+    <p id="timerOutput" class="timer" role="status">Таймер не запущен</p>
+  </section>
+
+  <!-- ===== СЦЕНАРИЙ С: копирование ===== -->
+  <section class="card">
+    <h2>С. Копирование выбранного фильма</h2>
+    <p class="hint">Сначала выберите фильм в списке выше. Затем нажмите «Копировать».</p>
+
+    <p id="selectedInfo" class="status">Фильм не выбран</p>
+    <button id="copyBtn" type="button">Копировать данные фильма</button>
+    <p id="copyStatus" class="status" role="status"></p>
+  </section>
+</main>
+</body>
+</html>

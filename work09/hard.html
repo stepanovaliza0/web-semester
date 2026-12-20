@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Простые числа — заявка на публикацию</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="wrap">
+    <h1>Заявка на публикацию статьи</h1>
+    <p class="hint">Поля, отмеченные звёздочкой *, обязательны. Файл рукописи — до 2 МБ, форматы PDF, DOC, DOCX.</p>
+
+    <form id="form-hard" action="/submit-article" method="post"
+          enctype="multipart/form-data" novalidate>
+      <label class="req" for="h-author">Автор *</label>
+      <input id="h-author" name="author" type="text" required
+             minlength="3" maxlength="80" placeholder="Иванов И. И.">
+      <span class="error" id="err-h-author"></span>
+
+      <label class="req" for="h-email">E-mail *</label>
+      <input id="h-email" name="email" type="email" required
+             placeholder="author@example.ru">
+      <span class="error" id="err-h-email"></span>
+
+      <label class="req" for="h-title">Название статьи *</label>
+      <input id="h-title" name="title" type="text" required
+             minlength="5" maxlength="150"
+             placeholder="О простых числах в школьной программе">
+      <span class="error" id="err-h-title"></span>
+
+      <label class="req" for="h-rubric">Рубрика *</label>
+      <select id="h-rubric" name="rubric" required>
+        <option value="">— выберите —</option>
+        <option value="math">Математика</option>
+        <option value="cs">Информатика</option>
+        <option value="method">Методика преподавания</option>
+      </select>
+      <span class="error" id="err-h-rubric"></span>
+
+      <label class="req" for="h-pages">Объём, страниц *</label>
+      <input id="h-pages" name="pages" type="number" required
+             min="3" max="40" step="1" value="8">
+      <span class="error" id="err-h-pages"></span>
+
+      <label for="h-level">Уровень сложности</label>
+      <input id="h-level" name="level" type="range" min="1" max="5" value="3">
+      <span class="range-value" id="h-level-val">3</span>
+
+      <fieldset>
+        <legend>Способ связи *</legend>
+        <label><input type="radio" name="contact" value="email" required> E-mail</label>
+        <label><input type="radio" name="contact" value="phone"> Телефон</label>
+      </fieldset>
+      <span class="error" id="err-h-contact"></span>
+
+      <div id="phone-block" hidden>
+        <label class="req" for="h-phone">Телефон *</label>
+        <input id="h-phone" name="phone" type="tel"
+               pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$"
+               placeholder="+7 (912) 345-67-89"
+               title="Формат: +7 (912) 345-67-89">
+        <span class="error" id="err-h-phone"></span>
+      </div>
+
+      <label class="req" for="h-file">Файл рукописи *</label>
+      <input id="h-file" name="manuscript" type="file" required
+             accept=".pdf,.doc,.docx">
+      <span class="error" id="err-h-file"></span>
+
+      <label class="req" for="h-date">Дата сдачи *</label>
+      <input id="h-date" name="date" type="date" required
+             min="2026-01-01">
+      <span class="error" id="err-h-date"></span>
+
+      <label class="req" for="h-time">Удобное время звонка *</label>
+      <input id="h-time" name="time" type="time" required
+             min="09:00" max="20:00">
+      <span class="error" id="err-h-time"></span>
+
+      <label for="h-city">Город</label>
+      <input id="h-city" name="city" list="cities" placeholder="Москва">
+      <datalist id="cities">
+        <option value="Москва">
+        <option value="Санкт-Петербург">
+        <option value="Казань">
+        <option value="Йошкар-Ола">
+      </datalist>
+
+      <label for="h-code">Промокод конференции</label>
+      <input id="h-code" name="promo" type="text"
+             pattern="^[A-Z0-9]{4,8}$" maxlength="8"
+             placeholder="ABC12345"
+             title="4–8 заглавных латинских букв и цифр">
+      <span class="error" id="err-h-code"></span>
+
+      <label class="req" for="h-about">Аннотация *</label>
+      <textarea id="h-about" name="about" required
+                minlength="50" maxlength="600" rows="5"
+                placeholder="Кратко опишите тему, задачи и основные результаты (не менее 50 символов)."></textarea>
+      <span class="error" id="err-h-about"></span>
+
+      <label class="check">
+        <input type="checkbox" id="h-agree" name="agree" required>
+        Подтверждаю, что статья не публиковалась ранее, и согласен с лицензией журнала *
+      </label>
+      <span class="error" id="err-h-agree"></span>
+
+      <button type="submit">Отправить заявку</button>
+      <p class="success" id="ok-hard" hidden>Заявка отправлена. Редакция свяжется с вами.</p>
+    </form>
+  </main>
+  <script src="js/validation.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Простые числа — регистрация</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="wrap">
+    <h1>Регистрация читателя</h1>
+    <p class="hint">Поля, отмеченные звёздочкой *, обязательны.</p>
+
+    <form id="form-medium" action="/register" method="post" novalidate>
+      <label class="req" for="m-fio">ФИО *</label>
+      <input id="m-fio" name="fio" type="text" required
+             minlength="3" maxlength="80" placeholder="Иванов Иван Иванович">
+      <span class="error" id="err-m-fio"></span>
+
+      <label class="req" for="m-email">E-mail *</label>
+      <input id="m-email" name="email" type="email" required
+             placeholder="reader@example.ru">
+      <span class="error" id="err-m-email"></span>
+
+      <label class="req" for="m-phone">Телефон *</label>
+      <input id="m-phone" name="phone" type="tel" required
+             pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$"
+             placeholder="+7 (912) 345-67-89"
+             title="Формат: +7 (912) 345-67-89">
+      <span class="error" id="err-m-phone"></span>
+
+      <label class="req" for="m-pass">Пароль *</label>
+      <input id="m-pass" name="password" type="password" required
+             minlength="6" placeholder="Не менее 6 символов">
+      <span class="error" id="err-m-pass"></span>
+
+      <label class="req" for="m-pass2">Повтор пароля *</label>
+      <input id="m-pass2" name="password2" type="password" required
+             placeholder="Повторите пароль">
+      <span class="error" id="err-m-pass2"></span>
+
+      <label for="m-birth">Дата рождения</label>
+      <input id="m-birth" name="birth" type="date"
+             min="1900-01-01" max="2012-12-31">
+      <span class="error" id="err-m-birth"></span>
+
+      <fieldset>
+        <legend>Формат журнала *</legend>
+        <label><input type="radio" name="format" value="pdf" required> PDF</label>
+        <label><input type="radio" name="format" value="print"> Печатный</label>
+        <label><input type="radio" name="format" value="both"> PDF + печатный</label>
+      </fieldset>
+      <span class="error" id="err-m-format"></span>
+
+      <label for="m-site">Сайт / портфолио</label>
+      <input id="m-site" name="site" type="url"
+             placeholder="https://example.ru">
+      <span class="error" id="err-m-site"></span>
+
+      <label class="check">
+        <input type="checkbox" id="m-agree" name="agree" required>
+        Согласен с правилами журнала *
+      </label>
+      <span class="error" id="err-m-agree"></span>
+
+      <button type="submit">Зарегистрироваться</button>
+      <p class="success" id="ok-medium" hidden>Регистрация прошла успешно!</p>
+    </form>
+  </main>
+  <script src="js/validation.js"></script>
+</body>
+</html>

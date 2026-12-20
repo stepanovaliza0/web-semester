@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 90" role="img">
+  <title>Горный пейзаж: солнце, горы и лес</title>
+
+  <defs>
+    <!-- Градиент для неба -->
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#97bac1"/>
+      <stop offset="100%" stop-color="#eaf5f3"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Небо -->
+  <rect width="180" height="90" fill="url(#skyGrad)"/>
+
+  <!-- Солнце и лучи -->
+  <circle cx="140" cy="25" r="12" fill="#ffdf92" stroke="#974400" stroke-width="1.5"/>
+  <path d="M140 5 V10 M140 40 V45 M120 25 H125 M155 25 H160 M126 11 L130 15 M150 35 L154 39 M154 11 L150 15 M130 35 L126 39" 
+        stroke="#974400" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Облака -->
+  <path d="M30 20 Q35 15 40 20 Q45 15 50 20 Q55 15 60 20 L60 25 L30 25 Z" fill="#ffffff" opacity="0.8"/>
+  <path d="M80 35 Q85 30 90 35 Q95 30 100 35 L100 40 L80 40 Z" fill="#ffffff" opacity="0.6"/>
+
+  <!-- Дальняя гора -->
+  <polygon points="0,80 45,20 90,80" fill="#97bac1"/>
+  
+  <!-- Ближняя гора -->
+  <polygon points="50,80 105,10 160,80" fill="#187e78"/>
+  
+  <!-- Снежная шапка -->
+  <polygon points="105,10 118,32 92,32" fill="#ffffff"/>
+
+  <!-- Земля / Лес на переднем плане -->
+  <rect x="0" y="75" width="180" height="15" fill="#264563"/>
+  
+  <!-- Елочки -->
+  <polygon points="15,75 20,60 25,75" fill="#187e78"/>
+  <polygon points="25,75 30,55 35,75" fill="#187e78"/>
+  <polygon points="155,75 160,65 165,75" fill="#187e78"/>
+  <polygon points="165,75 170,50 175,75" fill="#187e78"/>
+</svg>

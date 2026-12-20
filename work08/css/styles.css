@@ -1,0 +1,280 @@
+/* ---------- Базовые стили (mobile-first, 375 px) ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+  color: #1e2430;
+  background: #f5f8fc;
+}
+
+/* Картинки не выходят за контейнер и не искажаются */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a { color: #2f5fd0; text-decoration: none; }
+
+/* Каркас страницы */
+.page {
+  display: grid;
+  gap: 16px;
+  grid-template-areas:
+    "header"
+    "main"
+    "footer";
+  padding: 12px;
+}
+
+.site-header { grid-area: header; }
+.page-main   { grid-area: main; }
+.site-footer { grid-area: footer; }
+
+/* ---------- Шапка ---------- */
+.site-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #1e2430;
+  color: #fff;
+  padding: 16px;
+  border-radius: 12px;
+}
+
+.logo img {
+  width: 220px;
+  height: auto;
+  display: block;
+}
+
+.burger {
+  align-self: flex-start;
+  padding: 10px 16px;
+  font-size: 16px;
+  border: 1px solid #7ea2f0;
+  background: transparent;
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Меню: белый текст на тёмной шапке */
+.main-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.main-nav a {
+  color: #ffffff;
+  padding: 8px 0;
+  font-size: 16px;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 0;
+}
+
+.hero__img {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 12px;
+}
+
+.hero h1 { font-size: 28px; margin: 0 0 8px; }
+.hero p { margin: 0 0 16px; }
+
+.btn {
+  display: inline-block;
+  padding: 12px 20px;
+  background: #2f5fd0;
+  color: #fff;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+/* ---------- Сетка курсов (Grid) ---------- */
+.course-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #d9e3f5;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.card h3 { margin: 8px 0 4px; font-size: 18px; }
+.card p { margin: 0 0 8px; font-size: 14px; }
+.meta { font-weight: 700; color: #2f5fd0; font-size: 14px; }
+
+/* ---------- Преподаватели ---------- */
+.teacher-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;
+}
+
+.teacher {
+  background: #fff;
+  border: 1px solid #d9e3f5;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.teacher img {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin: 0 auto;
+}
+
+.teacher h3 { margin: 8px 0 4px; font-size: 18px; text-align: center; }
+.teacher p { margin: 0; font-size: 14px; text-align: center; }
+
+/* ---------- Футер ---------- */
+.site-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: #1e2430;
+  color: #e6eefc;
+  padding: 16px;
+  border-radius: 12px;
+}
+
+.site-footer h3 { margin: 0 0 4px; font-size: 16px; }
+.site-footer p { margin: 0; font-size: 14px; }
+.site-footer a { color: #e6eefc; }
+
+.contact-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.contact-line img {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+}
+
+/* ---------- Планшет: от 768 px ---------- */
+@media (min-width: 768px) {
+  .page {
+    grid-template-areas:
+      "header header"
+      "main main"
+      "footer footer";
+    grid-template-columns: 1fr 1fr;
+    padding: 24px;
+  }
+
+  .site-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 24px;
+  }
+
+  .burger { display: none; }
+
+  .main-nav {
+    flex-direction: row;
+    gap: 20px;
+  }
+
+  .main-nav a {
+    color: #ffffff;
+    font-size: 16px;
+  }
+
+  .hero {
+    flex-direction: row;
+    align-items: center;
+    gap: 24px;
+    padding: 24px 0;
+  }
+  .hero__text { flex: 1 1 50%; }
+  .hero__img { flex: 1 1 50%; max-width: 420px; }
+  .hero h1 { font-size: 34px; }
+
+  .course-grid { grid-template-columns: repeat(2, 1fr); }
+  .teacher-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .site-footer {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 24px;
+  }
+  .footer__col { flex: 1 1 0; }
+}
+
+/* ---------- Десктоп: от 1200 px ---------- */
+@media (min-width: 1200px) {
+  .page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px;
+    grid-template-columns: 1fr;   /* без боковой nav-колонки */
+    grid-template-areas:
+      "header"
+      "main"
+      "footer";
+  }
+
+  .site-header {
+    padding: 16px 32px;
+    align-items: center;
+  }
+
+  .main-nav {
+    flex-direction: row;
+    gap: 28px;
+  }
+
+  .main-nav a {
+    color: #ffffff;
+    font-size: 18px;
+  }
+
+  .main-nav a:hover { color: #7ea2f0; }
+
+  .hero { padding: 32px 0; gap: 40px; }
+  .hero h1 { font-size: 42px; }
+  .hero__img { max-width: 520px; }
+
+  /* Ключевая задача Grid: самонастраивающаяся сетка карточек */
+  .course-grid {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+  }
+
+  .teacher-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .site-footer { padding: 28px 32px; }
+}

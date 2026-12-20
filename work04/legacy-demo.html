@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Legacy-демонстрация: старые атрибуты</title>
+</head>
+<body>
+  <h1>Старые атрибуты vs CSS</h1>
+
+  <h2>Исторический вариант</h2>
+  <img src="images/detail.jpg" alt="Деталь объекта"
+       align="left" border="2" width="240" height="160">
+  <p>Текст обтекает изображение за счёт align="left".</p>
+  <div style="clear:both"></div>
+
+  <table border="1" cellpadding="8" align="center">
+    <tr><th>Название</th><th>Год</th></tr>
+    <tr><td>Энциклопедия</td><td>2022</td></tr>
+  </table>
+
+  <h2>Современный вариант (CSS)</h2>
+  <img src="images/detail.jpg" alt="Деталь объекта"
+       width="240" height="160"
+       style="float:left; margin:0 1rem 1rem 0; border:2px solid #456;">
+  <p>То же обтекание, но через CSS float.</p>
+  <div style="clear:both"></div>
+
+  <table style="margin-inline:auto; border-collapse:collapse;">
+    <tr>
+      <th style="border:1px solid #789; padding:8px 10px; background:#e5eff7;">Название</th>
+      <th style="border:1px solid #789; padding:8px 10px; background:#e5eff7;">Год</th>
+    </tr>
+    <tr>
+      <td style="border:1px solid #789; padding:8px 10px;">Энциклопедия</td>
+      <td style="border:1px solid #789; padding:8px 10px;">2022</td>
+    </tr>
+  </table>
+</body>
+</html>

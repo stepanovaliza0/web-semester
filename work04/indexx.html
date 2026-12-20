@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Библиотечные коллекции — вариант 09</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0 16px; color: #222; }
+    h1 { font-size: 1.6em; }
+    table { border-collapse: collapse; margin: 12px 0; }
+    th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; }
+    thead th { background: #eee; }
+    tfoot { font-weight: bold; }
+    .thumb { display: inline-block; margin: 8px; text-align: center; }
+    .illustration { float: left; margin: 0 12px 8px 0; border: 1px solid #999; }
+    .clearfix { clear: both; }
+    .map-scroll { overflow-x: auto; }
+    .gallery-decor {
+      background: repeating-linear-gradient(45deg, #f5f0e6, #f5f0e6 10px, #ece4d4 10px, #ece4d4 20px);
+      padding: 12px;
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Библиотечные коллекции</h1>
+  <p>
+    Учебная страница о фонде библиотеки: читальный зал, справочные издания,
+    атласы и схема отделов. Ниже — галерея изображений, карта отделов
+    и три таблицы: каталог, сравнение и сводка выдачи.
+  </p>
+  <p><a href="#item-a">К строке каталога</a></p>
+
+  <!-- ================= ЧАСТЬ 1. ИЗОБРАЖЕНИЯ ================= -->
+  <section id="gallery">
+    <h2>Изображения</h2>
+
+    <!-- 1) Главное изображение -->
+    <figure class="hero">
+      <img src="images/cover.jpg"
+           alt="Общий вид читального зала библиотеки"
+           width="600" height="900">
+      <figcaption>Рисунок 1 — читальный зал</figcaption>
+    </figure>
+
+    <!-- 2) Энциклопедия (миниатюра-ссылка) -->
+    <figure class="thumb">
+      <a href="images/atlas.webp">
+        <img src="images/atlas.webp"
+             alt="Открыть крупное фото: том энциклопедии"
+             width="320" height="340" loading="lazy">
+      </a>
+      <figcaption>Рисунок 2 — энциклопедия</figcaption>
+    </figure>
+
+    <!-- 3) Атлас (миниатюра-ссылка) -->
+    <figure class="thumb">
+      <a href="images/photo-2.jpg">
+        <img src="images/photo-2.jpg"
+             alt="Открыть крупное фото: атлас мира"
+             width="320" height="360" loading="lazy">
+      </a>
+      <figcaption>Рисунок 3 — атлас</figcaption>
+    </figure>
+
+    <!-- 4) Деталь: устройство книжной полки (обтекание + рамка) -->
+    <h3>Устройство книжной полки</h3>
+    <img class="illustration"
+         src="images/plan.jpg"
+         alt="Деталь: устройство книжной полки"
+         width="220" height="356">
+    <p>
+      Полка собрана из вертикальных стоек, горизонтальных перекладин
+      и съёмных кронштейнов. Такая конструкция позволяет менять высоту
+      секций под разные форматы изданий.
+    </p>
+    <div class="clearfix"></div>
+
+    <!-- 5) Карта изображения: схема отделов -->
+    <h3 id="map">Схема отделов</h3>
+    <div class="map-scroll">
+      <img src="images/icon.jfif" usemap="#plan"
+           alt="Схема: слева отдел каталога, справа отдел сравнения"
+           width="600" height="480">
+      <map name="plan">
+        <area shape="rect" coords="0,0,299,479"
+              href="#catalog" alt="Перейти к таблице каталога">
+        <area shape="rect" coords="300,0,599,479"
+              href="#compare" alt="Перейти к таблице сравнения">
+      </map>
+    </div>
+
+    <!-- Декоративный фон секции -->
+    <section class="gallery-decor">
+      <h3>Декоративный фон секции</h3>
+      <p>Фон этой секции — декоративный узор; текст поверх него остаётся читаемым.</p>
+      <img src="images/icon.png" alt="" width="32" height="32">
+    </section>
+  </section>
+
+  <!-- ================= ЧАСТЬ 2. ТАБЛИЦЫ ================= -->
+  <section id="tables">
+    <h2>Таблицы</h2>
+
+    <!-- Таблица 1. Каталог -->
+    <h3>Каталог книг</h3>
+    <table id="catalog">
+      <caption>Каталог книг и разделов</caption>
+      <thead>
+        <tr>
+          <th scope="col">Название</th>
+          <th scope="col">Раздел</th>
+          <th scope="col">Год</th>
+          <th scope="col">Страниц</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr id="item-a"><th scope="row">Большая энциклопедия</th><td>Справочный</td><td>2022</td><td>1200</td></tr>
+        <tr><th scope="row">Атлас мира</th><td>География</td><td>2021</td><td>320</td></tr>
+        <tr><th scope="row">История книги</th><td>История</td><td>2019</td><td>480</td></tr>
+        <tr><th scope="row">Словарь терминов</th><td>Справочный</td><td>2023</td><td>640</td></tr>
+      </tbody>
+    </table>
+
+    <!-- Таблица 2. Сравнение с colspan и rowspan -->
+    <h3>Сравнение изданий</h3>
+    <table id="compare">
+      <caption>Сравнение двух изданий</caption>
+      <thead>
+        <tr>
+          <th rowspan="2" scope="col">Издание</th>
+          <th colspan="2" scope="colgroup">Показатели</th>
+        </tr>
+        <tr>
+          <th scope="col">Страниц</th>
+          <th scope="col">Год</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Энциклопедия</th><td>1200</td><td>2022</td></tr>
+        <tr><th scope="row">Атлас</th><td>320</td><td>2021</td></tr>
+        <tr><th scope="row">Словарь</th><td>640</td><td>2023</td></tr>
+      </tbody>
+    </table>
+
+    <!-- Таблица 3. Сводка выдачи с tfoot -->
+    <h3>Выдача по неделям</h3>
+    <div class="table-scroll">
+      <table id="summary" class="summary">
+        <caption>Сводка выдачи книг по неделям</caption>
+        <thead>
+          <tr>
+            <th scope="col">Неделя</th>
+            <th scope="col">Энциклопедия</th>
+            <th scope="col">Атлас</th>
+            <th scope="col">Словарь</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">1</th><td>4</td><td>3</td><td>5</td></tr>
+          <tr><th scope="row">2</th><td>6</th><td>2</td><td>4</td></tr>
+          <tr><th scope="row">3</th><td>5</td><td>4</td><td>6</td></tr>
+          <tr><th scope="row">4</th><td>3</td><td>5</td><td>5</td></tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <th scope="row">Итого</th>
+            <td>18</td>
+            <td>14</td>
+            <td>20</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Баскетбольный турнир «Кубок дружбы»</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <h1>Баскетбольный турнир «Кубок дружбы»</h1>
+      <nav aria-label="Основная навигация">
+        <ul class="menu">
+          <li><a href="#about">О турнире</a></li>
+          <li><a href="#teams">Команды</a></li>
+          <li><a href="#schedule">Таблица очков</a></li>
+          <li><a href="#contact">Заявка</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- РАЗДЕЛ 1: О турнире -->
+    <section id="about">
+      <h2>О турнире</h2>
+      <p class="intro">
+        «Кубок дружбы» — учебный баскетбольный турнир для школьных и студенческих команд.
+        Болельщики могут сравнить участников, посмотреть расписание игр и таблицу очков.
+        Все данные на странице являются учебными и не отражают реальных соревнований.
+      </p>
+      <p class="intro">
+        Турнир проходит в три этапа: групповой этап, полуфиналы и финал.
+        Каждая команда играет по две встречи на этапе, а очки суммируются по итогам всех матчей.
+        Следите за обновлениями таблицы после каждого тура.
+      </p>
+
+      <h3>Что важно знать болельщику</h3>
+      <ul class="features">
+        <li>Все матчи проходят в спортивном зале школы №1.</li>
+        <li>Вход для зрителей свободный по предварительной регистрации.</li>
+        <li>Результаты обновляются в день игры.</li>
+        <li>Спорные ситуации рассматривает судейская коллегия.</li>
+      </ul>
+    </section>
+
+    <!-- РАЗДЕЛ 2: Команды (3 карточки) -->
+    <section id="teams">
+      <h2>Команды турнира</h2>
+      <div class="cards">
+
+        <article class="card">
+          <figure>
+            <img class="card_image" src="images/team-1.jpg"
+                 alt="Баскетбольная команда «Днепр» в тёмной форме">
+            <figcaption>Команда «Днепр»</figcaption>
+          </figure>
+          <h3>Днепр</h3>
+          <p>Опытная команда с сильной защитой и стабильным составом.</p>
+        </article>
+
+        <article class="card">
+          <figure>
+            <img class="card_image" src="images/team-2.jpg"
+                 alt="Сборная звёзд НБА в белой форме">
+            <figcaption>Команда «Звёзды НБА»</figcaption>
+          </figure>
+          <h3>Звёзды НБА</h3>
+          <p>Быстрая атака и нестандартные тактические решения на площадке.</p>
+        </article>
+
+        <article class="card">
+          <figure>
+            <img class="card_image" src="images/team-3.jpg"
+                 alt="Баскетбольный клуб «Цмокi-Мiнск» в синей форме">
+            <figcaption>Команда «Цмокi-Мiнск»</figcaption>
+          </figure>
+          <h3>Цмокi-Мiнск</h3>
+          <p>Молодая команда, которая удивила болельщиков в прошлом сезоне.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- РАЗДЕЛ 3: Таблица очков -->
+    <section id="schedule">
+      <h2>Таблица очков</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Таблица очков турнира">
+        <table>
+          <caption>Учебные данные: очки команд после трёх туров</caption>
+          <thead>
+            <tr>
+              <th scope="col">Команда</th>
+              <th scope="col">Город</th>
+              <th scope="col">Дата</th>
+              <th scope="col">Очки</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="leader">
+              <td>Днепр <span class="leader-mark">Лидер</span></td>
+              <td>Днепр</td>
+              <td>12.04.2026</td>
+              <td class="number">18</td>
+            </tr>
+            <tr>
+              <td>Звёзды НБА</td>
+              <td>Москва</td>
+              <td>13.04.2026</td>
+              <td class="number">14</td>
+            </tr>
+            <tr>
+              <td>Цмокi-Мiнск</td>
+              <td>Минск</td>
+              <td>14.04.2026</td>
+              <td class="number">11</td>
+            </tr>
+            <tr>
+              <td>Лесные барсы</td>
+              <td>Пермь</td>
+              <td>15.04.2026</td>
+              <td class="number">9</td>
+            </tr>
+            <tr>
+              <td>Степные ветры</td>
+              <td>Оренбург</td>
+              <td>16.04.2026</td>
+              <td class="number">6</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- РАЗДЕЛ 4: Форма -->
+    <section id="contact">
+      <h2>Учебная форма заявки</h2>
+      <p id="form-note">Демонстрация оформления. Данные не отправляются и не сохраняются.</p>
+      <form class="contact-form" aria-describedby="form-note">
+        <div class="field">
+          <label for="student-name">Имя</label>
+          <input id="student-name" name="student-name" type="text" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="email">Электронная почта</label>
+          <input id="email" name="email" type="email" autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="team">Интересующая команда</label>
+          <select id="team" name="team">
+            <option>Днепр</option>
+            <option>Звёзды НБА</option>
+            <option>Цмокi-Мiнск</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Комментарий</label>
+          <textarea id="message" name="message" rows="3"></textarea>
+        </div>
+        <button class="button" type="button">Демонстрационная кнопка</button>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="container footer">
+    Учебный проект баскетбольного турнира. Данные учебные.
+  </footer>
+
+</body>
+</html>
